@@ -1,6 +1,5 @@
 package com.example.inventarioindustrial.ui.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,8 +17,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.inventarioindustrial.model.Material
@@ -43,16 +40,9 @@ fun TarjetaMaterial(
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
-            Image(
-                painter = painterResource(
-                    id = imagenMaterial(material)
-                ),
-                contentDescription = material.descripcion,
-                modifier = Modifier
+            FotoMaterial(material = material, modifier = Modifier
                     .fillMaxWidth()
-                    .height(140.dp),
-                contentScale = ContentScale.Fit
-            )
+                    .height(140.dp))
 
             Spacer(
                 modifier = Modifier.height(12.dp)
@@ -129,14 +119,7 @@ fun TarjetaConsulta(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(
-                painter = painterResource(
-                    id = imagenMaterial(material)
-                ),
-                contentDescription = material.descripcion,
-                modifier = Modifier.size(80.dp),
-                contentScale = ContentScale.Fit
-            )
+            FotoMaterial(material = material, modifier = Modifier.size(80.dp))
 
             Spacer(
                 modifier = Modifier.width(12.dp)
@@ -204,14 +187,7 @@ fun FilaSolicitud(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(
-                painter = painterResource(
-                    id = imagenMaterial(material)
-                ),
-                contentDescription = material.descripcion,
-                modifier = Modifier.size(64.dp),
-                contentScale = ContentScale.Fit
-            )
+            FotoMaterial(material = material, modifier = Modifier.size(64.dp))
 
             Spacer(
                 modifier = Modifier.width(12.dp)

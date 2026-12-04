@@ -32,5 +32,8 @@ data class MovimientoEntidad(
     val cantidad: Int,
 
     // Fecha y hora en milisegundos
-    val fecha: Long
+    val fecha: Long,
+
+    // Usuario que registró el movimiento
+    val idUsuario: Int? = null
 )

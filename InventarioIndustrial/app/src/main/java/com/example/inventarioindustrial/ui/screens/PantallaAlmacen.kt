@@ -44,6 +44,7 @@ fun PantallaAlmacen(
     cantidades: Map<Int, Int>,
     alAumentar: (Int) -> Unit,
     alDisminuir: (Int) -> Unit,
+    ocupado: Boolean,
     alIngresarStock: (Int, Int) -> Unit
 ) {
     // Se muestran los materiales que coinciden con la búsqueda y con la categoría
@@ -83,7 +84,7 @@ fun PantallaAlmacen(
                 onClick = {
                     mostrarDialogoStock = true
                 },
-                enabled = materiales.isNotEmpty(),
+                enabled = materiales.isNotEmpty() && !ocupado,
                 shape = FormaBoton
             ) {
                 Text("Gestionar stock")

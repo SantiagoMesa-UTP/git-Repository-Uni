@@ -14,7 +14,8 @@ data class Material(
     val stock: Int,
     val categoria: String,
     val utilidad: String,
-    val claveImagen: String? = null
+    val claveImagen: String? = null,
+    val fotoRuta: String? = null
 )
 
 data class Categoria(

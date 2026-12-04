@@ -1,6 +1,5 @@
 package com.example.inventarioindustrial.ui.screens
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,8 +26,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.inventarioindustrial.model.Material
 import com.example.inventarioindustrial.model.Movimiento
@@ -37,13 +34,16 @@ import com.example.inventarioindustrial.ui.components.EtiquetaEstadoStock
 import com.example.inventarioindustrial.ui.components.FilaDetalle
 import com.example.inventarioindustrial.ui.components.FilaMovimiento
 import com.example.inventarioindustrial.ui.components.formatearPrecio
-import com.example.inventarioindustrial.ui.components.imagenMaterial
+import com.example.inventarioindustrial.ui.components.FotoMaterial
+import com.example.inventarioindustrial.ui.components.formatearDolares
 import com.example.inventarioindustrial.ui.theme.FormaBoton
 
 @Composable
 fun PantallaDetalleMaterial(
     material: Material?,
     movimientos: List<Movimiento>,
+    pesosPorDolar: Double?,
+    ocupado: Boolean,
     alVolver: () -> Unit,
     alEditar: (Material) -> Unit,
     alEliminar: (Int) -> Unit
@@ -77,16 +77,9 @@ fun PantallaDetalleMaterial(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Image(
-                        painter = painterResource(
-                            id = imagenMaterial(material)
-                        ),
-                        contentDescription = material.descripcion,
-                        modifier = Modifier
+                    FotoMaterial(material = material, modifier = Modifier
                             .fillMaxWidth()
-                            .height(160.dp),
-                        contentScale = ContentScale.Fit
-                    )
+                            .height(160.dp))
 
                     Text(
                         text = material.descripcion,
@@ -98,6 +91,14 @@ fun PantallaDetalleMaterial(
                     FilaDetalle("Código", material.codigo)
                     FilaDetalle("Categoría", material.categoria)
                     FilaDetalle("Precio", "${formatearPrecio(material.precio)} / ${material.unidad}")
+                    FilaDetalle(
+                        "Precio en dólares",
+                        if (pesosPorDolar != null) {
+                            "${formatearDolares(material.precio, pesosPorDolar)} / ${material.unidad}"
+                        } else {
+                            "Sin tasa de cambio disponible"
+                        }
+                    )
                     FilaDetalle("Fabricante", material.fabricante)
                     FilaDetalle("Stock", "${material.stock} ${material.unidad}")
                     FilaDetalle("Utilidad", material.utilidad)
@@ -110,6 +111,7 @@ fun PantallaDetalleMaterial(
                     onClick = {
                         alEditar(material)
                     },
+                    enabled = !ocupado,
                     shape = FormaBoton,
                     modifier = Modifier.weight(1f)
                 ) {
@@ -120,17 +122,18 @@ fun PantallaDetalleMaterial(
                     onClick = {
                         mostrarConfirmacion = true
                     },
+                    enabled = !ocupado,
                     shape = FormaBoton,
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = MaterialTheme.colorScheme.error
                     ),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text("Eliminar")
+                    Text(if (ocupado) "Procesando..." else "Eliminar")
                 }
             }
 
-            // HISTORIAL DE MOVIMIENTOS (segunda entidad de Room)
+            // Movimientos registrados por el usuario activo
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
@@ -139,13 +142,13 @@ fun PantallaDetalleMaterial(
                     modifier = Modifier.padding(16.dp)
                 ) {
                     Text(
-                        text = "Historial de movimientos",
+                        text = "Mis movimientos",
                         style = MaterialTheme.typography.titleLarge
                     )
 
                     if (movimientos.isEmpty()) {
                         Text(
-                            text = "Aún no hay entradas ni salidas registradas",
+                            text = "Aún no has registrado entradas ni salidas de este material",
                             modifier = Modifier.padding(top = 8.dp),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -184,7 +187,7 @@ fun PantallaDetalleMaterial(
                 Text("Eliminar material")
             },
             text = {
-                Text("Se eliminará ${material.descripcion} con todo su historial. Esta acción no se puede deshacer.")
+                Text("Se eliminará ${material.descripcion} del servidor, junto con su foto y su historial. Esta acción no se puede deshacer.")
             },
             confirmButton = {
                 Button(

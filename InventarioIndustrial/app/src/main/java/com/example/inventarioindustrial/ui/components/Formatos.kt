@@ -16,3 +16,16 @@ fun formatearPrecio(valor: Int): String {
 fun formatearFecha(fecha: Long): String {
     return SimpleDateFormat("dd/MM/yyyy HH:mm", colombia).format(Date(fecha))
 }
+
+// 4012.5 -> $4.012,50
+fun formatearPesos(valor: Double): String {
+    val formato = NumberFormat.getNumberInstance(colombia)
+    formato.minimumFractionDigits = 2
+    formato.maximumFractionDigits = 2
+    return "$" + formato.format(valor)
+}
+
+// Precio en pesos convertido a dólares -> US$ 11,35
+fun formatearDolares(pesos: Int, pesosPorDolar: Double): String {
+    return "US$ " + formatearPesos(pesos / pesosPorDolar).removePrefix("$")
+}

@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-// Tabla "materiales": no puede haber dos materiales con el mismo código
+// Tabla "materiales": copia local de lo que hay en la API. No puede haber dos con el mismo código
 @Entity(
     tableName = "materiales",
     indices = [Index(value = ["codigo"], unique = true)]
@@ -30,6 +30,12 @@ data class MaterialEntidad(
 
     val utilidad: String,
 
-    // Nombre de la foto del material (vacío si no tiene)
-    val claveImagen: String? = null
+    // Nombre de la imagen incluida en la app (vacío si no tiene)
+    val claveImagen: String? = null,
+
+    // Id del material en la API
+    val remoteId: String? = null,
+
+    // Ruta de la fotografía tomada con la cámara. Solo existe en este equipo
+    val fotoRuta: String? = null
 )

@@ -2,6 +2,7 @@ package com.example.inventarioindustrial.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,6 +30,9 @@ import com.example.inventarioindustrial.ui.components.BotonFiltro
 import com.example.inventarioindustrial.ui.components.EstadoVacio
 import com.example.inventarioindustrial.ui.components.SeccionEstadisticas
 import com.example.inventarioindustrial.ui.components.TarjetaConsulta
+import com.example.inventarioindustrial.ui.components.TarjetaTasaCambio
+import com.example.inventarioindustrial.viewmodel.EstadoCarga
+import com.example.inventarioindustrial.viewmodel.EstadoTasa
 import com.example.inventarioindustrial.ui.theme.FormaBoton
 
 @Composable
@@ -41,7 +45,12 @@ fun PantallaInicio(
     alCambiarFiltro: (FiltroStock) -> Unit,
     alSolicitar: () -> Unit,
     alAbrirMaterial: (Int) -> Unit,
-    alNuevoMaterial: () -> Unit
+    alNuevoMaterial: () -> Unit,
+    carga: EstadoCarga,
+    ocupado: Boolean,
+    alCargarEjemplos: () -> Unit,
+    estadoTasa: EstadoTasa,
+    alActualizarTasa: () -> Unit
 ) {
     // Totales para las tarjetas de estadísticas
     val cantidadBajo = materiales.count { estadoStock(it) == EstadoStock.BAJO }
@@ -88,6 +97,11 @@ fun PantallaInicio(
                     bajo = cantidadBajo,
                     agotado = cantidadAgotado
                 )
+            }
+
+            // TASA DE CAMBIO (API externa)
+            item {
+                TarjetaTasaCambio(estado = estadoTasa, alActualizar = alActualizarTasa)
             }
 
             // SOLICITAR AL ALMACÉN
@@ -138,11 +152,27 @@ fun PantallaInicio(
                 )
             }
 
-            // MATERIALES (vienen de Room)
+            // MATERIALES (copia en Room de lo que hay en el servidor)
             if (materialesFiltrados.isEmpty()) {
                 item {
                     if (materiales.isEmpty()) {
-                        EstadoVacio("Aún no hay materiales. Toca Nuevo material para registrar el primero.")
+                        when (carga) {
+                            EstadoCarga.Cargando -> EstadoVacio("Cargando materiales...")
+                            is EstadoCarga.Error -> EstadoVacio("No hay materiales guardados en este equipo.")
+                            EstadoCarga.Listo -> Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                EstadoVacio("El servidor no tiene materiales. Registra uno o carga los de ejemplo.")
+                                Button(
+                                    onClick = alCargarEjemplos,
+                                    enabled = !ocupado,
+                                    shape = FormaBoton
+                                ) {
+                                    Text(if (ocupado) "Cargando..." else "Cargar materiales de ejemplo")
+                                }
+                            }
+                        }
                     } else {
                         EstadoVacio("No hay materiales con ese filtro")
                     }

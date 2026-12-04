@@ -2,7 +2,7 @@ package com.example.inventarioindustrial.data
 
 import com.example.inventarioindustrial.data.local.MaterialEntidad
 
-// Materiales con los que arranca el almacén la primera vez que se abre la app
+// Materiales de ejemplo para cargar en la API cuando está vacía
 val materialesIniciales = listOf(
     MaterialEntidad(
         codigo = "0023NE",

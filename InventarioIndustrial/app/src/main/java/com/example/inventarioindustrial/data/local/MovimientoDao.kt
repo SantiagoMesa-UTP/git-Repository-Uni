@@ -7,9 +7,12 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface MovimientoDao {
-    // Los más recientes primero
-    @Query("SELECT * FROM movimientos WHERE idMaterial = :idMaterial ORDER BY fecha DESC, id DESC")
-    fun observarPorMaterial(idMaterial: Int): Flow<List<MovimientoEntidad>>
+    // Solo los movimientos del usuario activo, los más recientes primero
+    @Query(
+        "SELECT * FROM movimientos WHERE idMaterial = :idMaterial AND idUsuario = :idUsuario " +
+            "ORDER BY fecha DESC, id DESC"
+    )
+    fun observar(idMaterial: Int, idUsuario: Int): Flow<List<MovimientoEntidad>>
 
     @Insert
     suspend fun insertar(movimiento: MovimientoEntidad)
