@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pitch Inventario Industrial</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1c1e21; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  section { width: 1280px; height: 720px; padding: 70px 90px; background: #f0f2f5; position: relative; overflow: hidden; page-break-after: always; }
+  section:last-child { page-break-after: auto; }
+  h1 { font-size: 64px; color: #1877f2; margin-bottom: 20px; }
+  h2 { font-size: 44px; color: #1877f2; margin-bottom: 34px; }
+  p.sub { font-size: 30px; color: #55585e; line-height: 1.4; max-width: 900px; }
+  ul { list-style: none; }
+  li { font-size: 27px; line-height: 1.35; background: #fff; border-radius: 14px; padding: 18px 26px; margin-bottom: 14px; }
+  li b { color: #1877f2; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .pie { position: absolute; bottom: 28px; right: 50px; font-size: 18px; color: #8a8d91; }
+</style>
+</head>
+<body>
+
+<section>
+  <h1 style="margin-top:130px">Inventario Industrial</h1>
+  <p class="sub">El almacén de materiales eléctricos en el bolsillo: existencias al día, pedidos con responsable y cada material con su foto.</p>
+  <p class="sub" style="margin-top:60px">Santiago Mesa · Aplicativos Móviles</p>
+  <span class="pie">1</span>
+</section>
+
+<section>
+  <h2>El problema</h2>
+  <ul>
+    <li><b>Stock desactualizado:</b> cada persona maneja su propia cuenta de lo que hay.</li>
+    <li><b>Pedidos sin responsable:</b> no queda claro quién solicitó cada material.</li>
+    <li><b>Materiales parecidos:</b> los cables por calibre se confunden sin una imagen.</li>
+    <li><b>Bodegas con poca luz:</b> las fotos de registro salen oscuras e inservibles.</li>
+    <li><b>Proveedores en dólares:</b> cotizar obliga a buscar la tasa por fuera.</li>
+  </ul>
+  <span class="pie">2</span>
+</section>
+
+<section>
+  <h2>La solución y su valor</h2>
+  <ul>
+    <li><b>Inventario común en la nube:</b> crear, consultar, editar y eliminar materiales.</li>
+    <li><b>Solicitudes por usuario:</b> se valida el stock del servidor y queda el historial.</li>
+    <li><b>Foto por material:</b> identificación visual, guardada en el equipo.</li>
+    <li><b>Aviso de poca luz:</b> el sensor lo detecta y enciende la linterna.</li>
+    <li><b>Precio en dólares:</b> con la tasa publicada del día.</li>
+  </ul>
+  <span class="pie">3</span>
+</section>
+
+<section>
+  <h2>Demostración</h2>
+  <ul>
+    <li><b>1.</b> Iniciar sesión como almacenista y ver el inventario del servidor.</li>
+    <li><b>2.</b> Registrar un material: tapar el sensor, aviso y linterna, tomar la foto.</li>
+    <li><b>3.</b> Editarlo, revisar su precio en dólares.</li>
+    <li><b>4.</b> Confirmar una solicitud y ver el historial.</li>
+    <li><b>5.</b> Cambiar a operario: el historial es otro.</li>
+    <li><b>6.</b> Modo avión, mensaje de error, Reintentar. Eliminar el material de prueba.</li>
+  </ul>
+  <span class="pie">4</span>
+</section>
+
+<section>
+  <h2>Tecnologías, arquitectura y robustez</h2>
+  <div class="dos">
+    <ul>
+      <li><b>Kotlin y Jetpack Compose</b></li>
+      <li><b>MVVM:</b> pantallas, ViewModel, Repository</li>
+      <li><b>Retrofit:</b> MockAPI y ExchangeRate-API</li>
+      <li><b>Room:</b> 5 tablas y migración</li>
+      <li><b>CameraX</b> y sensor de luz</li>
+    </ul>
+    <ul>
+      <li>Datos guardados visibles sin internet</li>
+      <li>Errores claros con reintento</li>
+      <li>Sin envíos duplicados</li>
+      <li>Permiso denegado y sensor ausente controlados</li>
+      <li>Cámara y sensor se liberan al salir</li>
+    </ul>
+  </div>
+  <span class="pie">5</span>
+</section>
+
+<section>
+  <h2>Resultados y cierre</h2>
+  <ul>
+    <li><b>Un solo inventario</b> para todo el equipo, con respaldo local.</li>
+    <li><b>Trazabilidad:</b> cada solicitud queda a nombre de quien la hizo.</li>
+    <li><b>Registro visual confiable,</b> incluso en zonas oscuras.</li>
+    <li><b>Siguiente paso:</b> autenticación real, fotos en la nube e historial compartido.</li>
+  </ul>
+  <p class="sub" style="margin-top:34px">Gracias. ¿Preguntas?</p>
+  <span class="pie">6</span>
+</section>
+
+</body>
+</html>
